@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block titre %}{{ f.code }} · {{ f.intitule }} · TALENTIA{% endblock %}
+{% block description %}{{ f.accroche }}{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Course", "courseCode": f.code, "name": f.intitule,
+  "description": f.accroche, "provider": {"@type": "Organization", "name": site.nom},
+  "educationalCredentialAwarded": f.reconnaissance, "timeRequired": f.duree
+} | tojson }}</script>{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <a href="{{ lien('/catalogue/') }}">Catalogue</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ f.code }}</span></nav>
+    <div class="etiquettes">
+      <span class="etiquette etiquette-ocre">{{ "Socle commun" if f.type == "Socle commun" else "Formation spécifique" }}</span>
+      <span class="etiquette">{{ "Équipes éducatives et soignantes" if f.niveau == "Équipes" else "Encadrement et direction" }}</span>
+    </div>
+    <p class="code">{{ f.code }}</p>
+    <h1>{{ f.intitule }}</h1>
+    <p class="accroche">{{ f.accroche }}</p>
+  </div>
+</div>
+
+<div class="conteneur fiche">
+  <div class="fiche-corps">
+    <dl class="infos">
+      <div><dt>Public</dt><dd>{{ f.public_vise }}</dd></div>
+      <div><dt>Prérequis</dt><dd>{{ f.prerequis }}</dd></div>
+      <div><dt>Durée</dt><dd>{{ f.duree }}</dd></div>
+      <div><dt>Tarif</dt><dd>{{ f.tarif }}</dd></div>
+      <div><dt>Modalités</dt><dd>{{ f.modalites }}</dd></div>
+      <div><dt>Délais d'accès</dt><dd>{{ f.delais_acces }}</dd></div>
+      <div><dt>Financement</dt><dd>{{ f.financement }}</dd></div>
+      <div><dt>Reconnaissance</dt><dd>{{ f.reconnaissance }}</dd></div>
+    </dl>
+    <p class="note">Conditions tarifaires : {{ f.conditions_tarifaires }}</p>
+
+    <h2>Objectifs pédagogiques</h2>
+    <p>À l'issue de la formation, les participants seront capables de :</p>
+    <ul class="objectifs">{% for o in f.objectifs_liste %}<li>{{ o }}</li>{% endfor %}</ul>
+
+    <h2>Programme</h2>
+    <div class="programme">
+      {% for b in f.programme_blocs %}
+      <section class="sequence">
+        {% if b.titre %}<h3>{{ b.titre }}</h3>{% endif %}
+        <ul>{% for pt in b.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </section>
+      {% endfor %}
+    </div>
+
+    <h2>Méthodes pédagogiques</h2>
+    <p>{{ f.methodes }}</p>
+    <h2>Modalités d'évaluation</h2>
+    <p>{{ f.evaluation }}</p>
+    <h2>Accessibilité</h2>
+    <p>{{ f.accessibilite }} <a href="{{ lien('/accessibilite-handicap/') }}">Accessibilité et handicap</a></p>
+    {% if f.plus_de_2_jours %}
+    <h2>Prévention des violences</h2>
+    <p>Une procédure de signalement des violences, du harcèlement et des discriminations est communiquée aux participants en début de formation. <a href="{{ lien('/prevention-violences/') }}">Prévention des violences et du harcèlement</a></p>
+    {% endif %}
+
+    <h2 class="petit">Cette formation concerne</h2>
+    <div class="puces">
+      {% for e in f.etabs_liens %}<a class="puce" href="{{ lien(e.url) }}">{{ e.sigle }}</a>{% endfor %}
+      {% if "TOUS" in f.etablissements %}<span class="puce puce-neutre">Tous les établissements</span>{% endif %}
+      {% for m in f.metiers_liens %}<a class="puce puce-ocre" href="{{ lien(m.url) }}">{{ m.nom }}</a>{% endfor %}
+    </div>
+    <p class="maj">Fiche mise à jour en {{ f.date_maj | mois }}</p>
+  </div>
+
+  <aside class="fiche-cote" aria-label="Actions">
+    <div class="encart">
+      <p class="encart-titre">Former votre équipe</p>
+      <p>La demande indiquera automatiquement « {{ f.code }} · {{ f.intitule }} ».</p>
+      <a class="btn btn-plein" href="{{ lien('/demander-un-devis/') }}?formation={{ f.code }}">Demander un devis</a>
+      <a class="btn btn-contour" href="{{ racine }}pdf/{{ f.slug }}.pdf" target="_blank" rel="noopener">Télécharger la fiche (PDF)</a>
+    </div>
+    {% if f.proches %}
+    <div class="encart encart-doux">
+      <p class="encart-titre">Formations proches</p>
+      <ul class="proches">
+        {% for g in f.proches %}<li><a href="{{ lien(g.url) }}"><span class="code">{{ g.code }}</span>{{ g.intitule }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

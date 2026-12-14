@@ -1,0 +1,72 @@
+{% extends "_legal.html" %}
+{% from "_mail.html" import mail %}
+{% set titre_page = "Conditions générales de vente" %}
+{% block texte %}
+<h2>Article 1. Objet et champ d'application</h2>
+<p>Les présentes conditions générales de vente régissent les actions de formation professionnelle réalisées par TALENTIA pour le compte de personnes morales, publiques ou privées, désignées ci-après le client. Elles s'appliquent à toute commande, à défaut de conditions particulières expressément acceptées par écrit par TALENTIA.</p>
+<p>TALENTIA intervient en formation intra, dans les locaux du client ou dans un lieu qu'il met à disposition.</p>
+
+<h2>Article 2. Documents contractuels</h2>
+<p>La relation est formalisée par une convention de formation professionnelle, établie conformément aux articles L.6353-2 et R.6353-1 du code du travail. Elle précise l'intitulé et la nature de l'action, ses objectifs, sa durée, les effectifs concernés, les modalités de déroulement et le prix.</p>
+<p>Le programme remis au client indique les objectifs, le contenu, les moyens pédagogiques et d'encadrement et le dispositif de suivi et d'appréciation des résultats, conformément à l'article L.6353-1 du code du travail.</p>
+<p>Sont annexés à la convention le programme de l'action, le règlement intérieur applicable aux stagiaires et, pour les actions de plus de deux jours, l'information relative à la prévention et au traitement des violences, du harcèlement et des discriminations.</p>
+
+<h2>Article 3. Inscription et formation du contrat</h2>
+<p>Toute demande donne lieu à un échange préalable sur les besoins, puis à un devis. La commande est réputée ferme à la réception par TALENTIA de la convention signée par le client.</p>
+<p>TALENTIA se réserve la possibilité de refuser une demande dont les attentes ne correspondent pas à son champ de compétence, ou dont les conditions de réalisation ne permettraient pas d'atteindre les objectifs annoncés.</p>
+
+<h2>Article 4. Prix</h2>
+<p>Les prix sont exprimés en euros hors taxes et soumis à la taxe sur la valeur ajoutée au taux de 20 %.</p>
+<p>Sauf stipulation contraire du devis, le prix s'entend par journée d'intervention et inclut les frais de déplacement du formateur ainsi que la documentation remise aux participants. Il ne comprend ni la restauration, ni l'hébergement des participants, ni la location d'une salle extérieure, qui restent à la charge du client.</p>
+
+<h2>Article 5. Modalités de règlement</h2>
+<p>Les factures sont payables à trente jours à compter de leur date d'émission, par virement bancaire.</p>
+<p>Lorsque le client demande la prise en charge de tout ou partie du coût par un opérateur de compétences, il lui appartient de constituer le dossier avant le début de l'action et d'en communiquer l'accord à TALENTIA. À défaut d'accord reçu avant le début de l'action, la facture est adressée au client. En cas de prise en charge partielle, le solde est facturé au client. Si l'opérateur de compétences ne règle pas, pour quelque motif que ce soit, le client reste redevable de l'intégralité du prix.</p>
+<p>Toute somme non réglée à l'échéance donne lieu de plein droit à des pénalités de retard, calculées au taux d'intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de dix points de pourcentage, ainsi qu'à l'indemnité forfaitaire pour frais de recouvrement de 40 euros prévue à l'article D.441-5 du code de commerce.</p>
+
+<h2>Article 6. Délais d'accès</h2>
+<p>Le délai entre la signature de la convention et le premier jour de formation est de quatre à six semaines. Un délai plus court peut être convenu selon les disponibilités du formateur. Un délai plus long peut être nécessaire lorsque l'action requiert une adaptation particulière, notamment pour un participant en situation de handicap.</p>
+
+<h2>Article 7. Annulation ou report à l'initiative du client</h2>
+<p>Toute annulation ou demande de report est adressée par écrit à {{ mail(site) }}</p>
+<p>Lorsqu'elle intervient plus de quinze jours ouvrés avant le premier jour de formation, elle n'entraîne aucun frais.</p>
+<p>Lorsqu'elle intervient entre quinze et six jours ouvrés avant le premier jour de formation, une indemnité de dédit égale à 30 % du prix convenu est due.</p>
+<p>Lorsqu'elle intervient moins de six jours ouvrés avant le premier jour de formation, cette indemnité est portée à 50 % du prix convenu.</p>
+<p>Le client peut, sans frais et jusqu'à la veille de l'action, remplacer un participant inscrit par un autre participant répondant aux mêmes prérequis.</p>
+<p>Les sommes dues au titre du dédit ne constituent pas des dépenses de formation. Elles ne peuvent être imputées sur les fonds de la formation professionnelle ni facturées à un opérateur de compétences, et font l'objet d'une facturation distincte.</p>
+
+<h2>Article 8. Annulation ou report à l'initiative de TALENTIA</h2>
+<p>TALENTIA peut reporter une action en cas d'indisponibilité du formateur ou de survenance d'un cas de force majeure au sens de l'article 1218 du code civil. Elle en informe le client sans délai et lui propose de nouvelles dates.</p>
+<p>Si aucune date ne convient au client, la convention est résiliée et les sommes déjà versées lui sont intégralement remboursées, sans autre indemnité.</p>
+
+<h2>Article 9. Absence, interruption et abandon</h2>
+<p>L'absence d'un participant ne donne lieu à aucune réduction du prix convenu lorsque l'action est réalisée.</p>
+<p>En cas d'interruption de l'action du fait du client, seules les journées effectivement réalisées sont facturées au titre de la formation ; le solde est dû au titre du dédit, dans les conditions de l'article 7.</p>
+<p>Les feuilles d'émargement signées par demi-journée font foi de la réalisation de l'action.</p>
+
+<h2>Article 10. Accessibilité et situation de handicap</h2>
+<p>Le client informe TALENTIA, dès la demande et au plus tard quinze jours avant le premier jour de formation, de tout besoin d'adaptation lié à la situation de handicap d'un participant.</p>
+<p>TALENTIA étudie les adaptations possibles, matérielles comme pédagogiques, et informe le client de leur faisabilité. Lorsque l'adaptation dépasse ses moyens, elle oriente vers les ressources spécialisées. Toute demande s'adresse à {{ mail(site) }}</p>
+
+<h2>Article 11. Obligations de TALENTIA</h2>
+<p>TALENTIA est tenue d'une obligation de moyens. Elle s'engage à réaliser l'action conformément au programme remis, à confier l'animation à un intervenant dont la qualification est en rapport avec le contenu, à remettre aux participants les supports annoncés et à délivrer à chacun, à l'issue de l'action, une attestation de fin de formation mentionnant les objectifs, la nature, la durée de l'action et les résultats de l'évaluation des acquis.</p>
+<p>Si l'intervenant prévu est empêché, TALENTIA peut lui substituer un intervenant de qualification équivalente, sans que cette substitution ouvre droit à indemnité.</p>
+
+<h2>Article 12. Obligations du client</h2>
+<p>Le client s'assure que les participants répondent aux prérequis indiqués sur la fiche de la formation et qu'ils sont informés des objectifs et des modalités de l'action.</p>
+<p>Il met à disposition un lieu adapté au nombre de participants et aux méthodes pédagogiques annoncées, ainsi que les équipements convenus, et veille à ce que les conditions de travail et de sécurité y soient réunies.</p>
+<p>Il porte à la connaissance des participants le règlement intérieur applicable pendant la formation.</p>
+
+<h2>Article 13. Propriété intellectuelle</h2>
+<p>Les programmes, supports de cours, études de cas et outils remis pendant la formation demeurent la propriété de TALENTIA. Ils sont remis aux participants pour leur usage personnel et pour l'exercice de leurs fonctions.</p>
+<p>Toute reproduction, diffusion, mise en ligne ou réutilisation à des fins de formation par le client ou par un tiers est subordonnée à l'accord écrit préalable de TALENTIA. L'enregistrement sonore ou vidéo d'une séance n'est possible qu'avec l'accord écrit préalable de TALENTIA et du formateur.</p>
+
+<h2>Article 14. Confidentialité et données personnelles</h2>
+<p>Les informations relatives au fonctionnement du client, aux personnes accompagnées et aux situations évoquées pendant la formation sont couvertes par la discrétion professionnelle. TALENTIA s'interdit de les communiquer à des tiers et ne les utilise, de façon anonymisée, que pour l'adaptation de ses contenus.</p>
+<p>Les données personnelles des participants sont traitées pour les seuls besoins de la gestion de l'action, du suivi de la qualité et des obligations légales de conservation. Les conditions de ce traitement et les modalités d'exercice des droits des personnes figurent dans la <a href="{{ lien('/confidentialite/') }}">politique de confidentialité</a> du site.</p>
+
+<h2>Article 15. Réclamations, différends et droit applicable</h2>
+<p>Toute réclamation est adressée à {{ mail(site) }} et traitée selon la <a href="{{ lien('/reclamations/') }}">procédure publiée sur le site</a>. Elle fait l'objet d'un accusé de réception sous cinq jours ouvrés et d'une réponse sur le fond sous quinze jours ouvrés.</p>
+<p>Les parties s'efforcent de régler à l'amiable tout différend relatif à l'interprétation ou à l'exécution de la convention. À défaut d'accord, et sauf disposition impérative contraire, le litige relève de la compétence du tribunal de commerce de Meaux.</p>
+<p>Les présentes conditions sont soumises au droit français.</p>
+{% endblock %}

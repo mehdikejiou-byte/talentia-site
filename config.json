@@ -1,0 +1,41 @@
+{
+  "_aide": "Réglages du site : domaine (ex. talentia-formation.com), url_site (ex. https://talentia-formation.com), web3forms_cle (clé du formulaire).",
+  "domaine": "",
+  "url_site": "",
+  "web3forms_cle": "",
+  "certificat_pdf": "docs/certificat-qualiopi-talentia-2026-2029.pdf",
+  "dates_pages": {
+    "engagements": "2026-12",
+    "confidentialite": "2026-12"
+  },
+  "indicateurs": {
+    "actif": false,
+    "periode": "",
+    "repondants": "",
+    "taux_reponse": "",
+    "methode": "questionnaire en ligne rempli en fin de formation",
+    "mise_a_jour": "",
+    "valeurs": [
+      {
+        "valeur": "",
+        "libelle": "taux de satisfaction"
+      },
+      {
+        "valeur": "",
+        "libelle": "participants formés"
+      },
+      {
+        "valeur": "",
+        "libelle": "sessions réalisées"
+      },
+      {
+        "valeur": "",
+        "libelle": "taux de recommandation"
+      }
+    ]
+  },
+  "date_controle_accessibilite": "11 décembre 2026",
+  "organisme_certificateur": "AFNOR Certification",
+  "service_formulaire": "",
+  "fournisseur_messagerie": ""
+}

@@ -1,0 +1,82 @@
+{% extends "_legal.html" %}
+{% from "_mail.html" import mail %}
+{% set titre_page = "Réclamations" %}
+{% block intro %}<p class="intro">Toute personne concernée par une formation de TALENTIA peut déposer une réclamation : le participant, le responsable de formation ou la direction du client, le financeur, et tout partenaire associé à l'action.</p>{% endblock %}
+{% block avant %}
+<div class="conteneur">
+  <section class="bloc formulaire-bloc" aria-labelledby="t-recl">
+    <div class="formulaire-intro">
+      <h2 id="t-recl">Déposer une réclamation</h2>
+      <p>Vous pouvez aussi écrire à {{ mail(site) }}, ou en faire part oralement au formateur, qui la consigne par écrit et la transmet le jour même.</p>
+      <p>Les champs marqués d'un astérisque sont obligatoires.</p>
+      <p>Pour signaler des violences, du harcèlement ou une discrimination, une <a href="{{ lien('/prevention-violences/') }}">voie distincte</a> existe.</p>
+    </div>
+    {% if config.web3forms_cle %}<form class="formulaire" name="reclamation" method="POST" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="{{ config.web3forms_cle }}">
+      <input type="hidden" name="subject" value="Réclamation (site TALENTIA)">
+      <input type="hidden" name="from_name" value="Site TALENTIA">
+      {% if config.url_site %}<input type="hidden" name="redirect" value="{{ config.url_site.rstrip('/') }}/merci/">{% endif %}
+      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+    {% else %}<form class="formulaire" name="reclamation" method="POST" action="{{ lien('/merci/') }}" data-netlify="true" netlify-honeypot="site-web">
+      <input type="hidden" name="form-name" value="reclamation">
+      <input type="hidden" name="subject" value="Réclamation (site TALENTIA)">
+    {% endif %}
+      <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <div class="champ">
+        <label for="r-formation">Intitulé de la formation <span aria-hidden="true">*</span></label>
+        <input id="r-formation" name="formation" type="text" required list="r-liste" autocomplete="off">
+        <datalist id="r-liste">{% for f in formations %}<option value="{{ f.code }} · {{ f.intitule }}"></option>{% endfor %}</datalist>
+      </div>
+      <div class="champ">
+        <label for="r-date">Date de la formation <span aria-hidden="true">*</span></label>
+        <input id="r-date" name="date_formation" type="text" required placeholder="Ex. 12 et 13 mars 2027">
+      </div>
+      <div class="champ champ-large">
+        <label for="r-qualite">Vous êtes <span aria-hidden="true">*</span></label>
+        <select id="r-qualite" name="qualite" required>
+          <option value="">Choisir</option>
+          <option>Participant</option><option>Responsable de formation ou direction de la structure</option><option>Financeur</option><option>Partenaire associé à l'action</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="champ champ-large">
+        <label for="r-faits">Les faits ou les points contestés <span aria-hidden="true">*</span></label>
+        <textarea id="r-faits" name="message" rows="6" required></textarea>
+        <p class="aide-champ">Ne mentionnez aucune information permettant d'identifier une personne accompagnée.</p>
+      </div>
+      <fieldset class="champ champ-large coordonnees">
+        <legend>Coordonnées pour la réponse <span aria-hidden="true">*</span></legend>
+        <div class="trois">
+          <div><label for="r-nom">Nom</label><input id="r-nom" name="nom" type="text" required autocomplete="name"></div>
+          <div><label for="r-mail">E-mail</label><input id="r-mail" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="r-tel">Téléphone</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+      <p class="rgpd champ-large">Vos données servent uniquement au traitement de votre réclamation. <a href="{{ lien('/confidentialite/') }}">Politique de confidentialité</a></p>
+      <button class="btn btn-plein champ-large" type="submit">Envoyer ma réclamation</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block texte %}
+<h2>Comment déposer une réclamation</h2>
+<p>Par courriel à {{ mail(site) }}, par le formulaire de cette page, ou oralement auprès du formateur, qui la consigne alors par écrit et la transmet le jour même.</p>
+<p>Pour que la réclamation puisse être traitée, elle indique l'intitulé et la date de la formation, la qualité de la personne qui la dépose, les faits ou les points contestés, et les coordonnées auxquelles la réponse sera adressée. Une réclamation anonyme est enregistrée et examinée, mais ne peut donner lieu à réponse individuelle.</p>
+
+<h2>Délais et traitement</h2>
+<p>Un accusé de réception est adressé sous cinq jours ouvrés. Il nomme la personne qui prend la réclamation en charge.</p>
+<p>Une réponse sur le fond est adressée sous quinze jours ouvrés à compter de la réception. Lorsque l'examen demande des vérifications plus longues, un point d'étape est envoyé dans ce même délai, avec la date à laquelle la réponse définitive interviendra.</p>
+<p>Les réclamations sont traitées par la direction de TALENTIA. Lorsqu'une réclamation met en cause l'intervenant, elle est instruite par la direction seule, sans que l'intervenant en soit chargé.</p>
+
+<h2>Traçabilité et suites</h2>
+<p>Chaque réclamation est inscrite dans un registre interne, qui enregistre la date de réception, son objet, la personne chargée de son traitement, la réponse apportée, la date de cette réponse et, le cas échéant, l'action corrective décidée et sa mise en œuvre.</p>
+<p>Ce registre fait l'objet d'une analyse annuelle, qui alimente la révision des contenus, des méthodes et de l'organisation des formations.</p>
+
+<h2>Si le désaccord persiste</h2>
+<p>La personne qui n'est pas satisfaite de la réponse peut demander un réexamen, par écrit et dans le mois qui suit. Elle peut également saisir le financeur de l'action et, lorsque la réclamation porte sur le respect du référentiel national qualité, l'organisme certificateur de TALENTIA, dont les coordonnées figurent sur le certificat publié sur ce site.</p>
+
+<h2>Signalement des violences, du harcèlement et des discriminations</h2>
+<p>Un signalement n'est pas une réclamation ordinaire et suit une voie distincte. Il peut être adressé à tout moment, y compris pendant la formation, à {{ mail(site) }}, qui parvient au référent désigné par TALENTIA pour la prévention et le traitement des violences, du harcèlement et des discriminations.</p>
+<p>Le référent accuse réception sans délai, reçoit la personne si elle le souhaite, et prend les mesures conservatoires que la situation appelle, y compris l'interruption de la séance. Le signalement est tracé séparément du registre des réclamations, avec un accès restreint à la direction.</p>
+<p>Pour les formations d'une durée supérieure à deux jours, cette information, les coordonnées du référent et la présente procédure sont remises aux participants en début de formation.</p>
+<p>Cette voie interne ne prive d'aucun autre recours. La personne peut saisir le référent harcèlement de sa propre structure employeuse, les représentants du personnel, l'inspection du travail, le Défenseur des droits ou la justice. <a href="{{ lien('/prevention-violences/') }}">En savoir plus sur la prévention des violences</a>.</p>
+{% endblock %}

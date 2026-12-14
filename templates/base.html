@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<title>{% block titre %}{{ site.nom }}{% endblock %}</title>
+<meta name="description" content="{% block description %}Organisme de formation certifié Qualiopi pour les établissements sociaux et médico-sociaux : formations en intra pour les équipes et l'encadrement.{% endblock %}">
+<link rel="preload" href="{{ racine }}fonts/lexend-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ racine }}css/site.css">
+{% block tete %}{% endblock %}
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="{{ lien('/') }}"><img src="{{ racine }}img/logo-talentia.png" alt="TALENTIA, accueil" width="900" height="199"></a>
+
+    <a class="lien-catalogue-mobile" href="{{ lien('/catalogue/') }}">Catalogue</a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="{{ lien('/') }}"{% if chemin == '/' %} aria-current="page"{% endif %}>Accueil</a>
+      <div class="deroulant">
+        <button type="button" aria-expanded="false" aria-controls="sous-formations">Formations
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="sous-menu" id="sous-formations">
+          <a href="{{ lien('/catalogue/') }}">Tout le catalogue<small>{{ nb_formations }} formations, avec filtres</small></a>
+          <a href="{{ lien('/champs-d-intervention/') }}">Par champ d'intervention<small>Protection de l'enfance, handicap, grand âge…</small></a>
+          <a href="{{ lien('/metiers/') }}">Par métier<small>Surveillant de nuit, maître de maison, chef de service…</small></a>
+        </div>
+      </div>
+      <a href="{{ lien('/sur-mesure/') }}">Sur mesure</a>
+      <a href="{{ lien('/qui-sommes-nous/') }}">Qui sommes-nous</a>
+      <a href="{{ lien('/ressources/') }}">Ressources</a>
+      <a class="btn btn-plein btn-mobile" href="{{ lien('/demander-un-devis/') }}">Demander un devis</a>
+    </nav>
+
+    <div class="actions-entete">
+      <span class="separateur" aria-hidden="true"></span>
+      <button type="button" class="bouton-icone" id="bouton-recherche" aria-expanded="false" aria-controls="barre-recherche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr">Rechercher une formation</span>
+      </button>
+      <a class="btn btn-plein" href="{{ lien('/demander-un-devis/') }}">Demander un devis</a>
+      <button type="button" class="bouton-icone menu-mobile" id="bouton-menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="sr">Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="barre-recherche" id="barre-recherche">
+    <div class="conteneur">
+      <form role="search" action="{{ lien('/catalogue/') }}" method="get">
+        <label class="sr" for="q-entete">Rechercher une formation</label>
+        <input id="q-entete" name="q" type="search" placeholder="Autisme, écrits professionnels, MECS, surveillant de nuit…" autocomplete="off">
+        <button class="btn btn-plein" type="submit">Rechercher</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+{% block contenu %}{% endblock %}
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="grille">
+      <div>
+        <img class="logo-pied" src="{{ racine }}img/logo-talentia.png" alt="TALENTIA" width="900" height="199">
+        <p style="margin:0">{{ site.adresse }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <div class="qualiopi">
+          <img src="{{ racine }}img/qualiopi.png" alt="Qualiopi, processus certifié, République française" width="633" height="338">
+          <p>{{ site.mention_qualiopi }}</p>
+        </div>
+      </div>
+      <div>
+        <h2>Formations</h2>
+        <ul>
+          <li><a href="{{ lien('/catalogue/') }}">Catalogue</a></li>
+          <li><a href="{{ lien('/champs-d-intervention/') }}">Champs d'intervention</a></li>
+          <li><a href="{{ lien('/metiers/') }}">Métiers</a></li>
+          <li><a href="{{ lien('/sur-mesure/') }}">Formations sur mesure</a></li>
+          <li><a href="{{ lien('/demander-un-devis/') }}">Demander un devis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Nos engagements</h2>
+        <ul>
+          <li><a href="{{ lien('/engagements-qualite/') }}">Qualité et résultats</a></li>
+          <li><a href="{{ lien('/accessibilite-handicap/') }}">Accessibilité et handicap</a></li>
+          <li><a href="{{ lien('/prevention-violences/') }}">Prévention des violences et du harcèlement</a></li>
+          <li><a href="{{ lien('/reclamations/') }}">Réclamations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="{{ lien('/qui-sommes-nous/') }}">Qui sommes-nous</a></li>
+          <li><a href="{{ lien('/ressources/') }}">Ressources</a></li>
+          <li><a href="{{ lien('/mentions-legales/') }}">Mentions légales</a></li>
+          <li><a href="{{ lien('/confidentialite/') }}">Politique de confidentialité</a></li>
+          <li><a href="{{ lien('/conditions-generales/') }}">Conditions générales de vente</a></li>
+          <li><a href="{{ lien('/declaration-accessibilite/') }}">Accessibilité numérique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>SIREN {{ site.siren }} · Déclaration d'activité n° {{ site.nda }}. Cet enregistrement ne vaut pas agrément de l'État.</span>
+      <span>© {{ site.nom }}</span>
+    </div>
+  </div>
+</footer>
+<script src="{{ racine }}js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends "_legal.html" %}
+{% from "_mail.html" import mail, a_completer %}
+{% set titre_page = "Politique de confidentialité" %}
+{% block texte %}
+<h2>Responsable du traitement</h2>
+<p>TALENTIA, {{ site.adresse }}. Toute question ou demande relative aux données personnelles s'adresse à {{ mail(site) }}</p>
+
+<h2>Données collectées</h2>
+<p>Par les formulaires du site : nom, prénom, fonction, structure, adresse électronique, numéro de téléphone et contenu du message.</p>
+<p>Dans le cadre d'une formation : identité et fonction des participants, signatures d'émargement, résultats de l'évaluation des acquis, réponses aux questionnaires de satisfaction à chaud et à froid.</p>
+<p>Lorsqu'un besoin d'adaptation lié à une situation de handicap est communiqué : la seule information nécessaire à l'organisation de cette adaptation. TALENTIA ne demande aucun justificatif médical, ne consigne aucun diagnostic et supprime cette information à l'issue de la formation.</p>
+<p>Lors de la navigation sur le site : les seules données techniques nécessaires à son affichage et à sa sécurité, dont l'adresse IP, enregistrées dans les journaux du serveur de l'hébergeur. Le site ne mesure pas son audience.</p>
+
+<h2>Finalités et bases légales</h2>
+<div class="tableau-defile"><table class="tableau-legal">
+  <thead><tr><th scope="col">Ce pour quoi les données sont utilisées</th><th scope="col">Base légale</th></tr></thead>
+  <tbody>
+    <tr><td>Répondre à une demande reçue par le site</td><td>Mesures précontractuelles prises à la demande de la personne</td></tr>
+    <tr><td>Organiser et réaliser la formation</td><td>Exécution du contrat conclu avec la structure</td></tr>
+    <tr><td>Émarger, attester, justifier la réalisation de l'action</td><td>Obligation légale</td></tr>
+    <tr><td>Évaluer les acquis et recueillir la satisfaction</td><td>Obligation légale au titre du référentiel national qualité</td></tr>
+    <tr><td>Adapter la formation à une situation de handicap</td><td>Consentement de la personne concernée</td></tr>
+    <tr><td>Informer des nouvelles formations les structures déjà en relation</td><td>Intérêt légitime, avec un désabonnement dans chaque envoi</td></tr>
+    <tr><td>Afficher le site et en assurer la sécurité</td><td>Intérêt légitime</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Destinataires</h2>
+<p>Les données ne sont ni vendues, ni louées, ni cédées. Elles sont accessibles à TALENTIA et à l'intervenant chargé de la formation. Sont également destinataires, pour ce qui les concerne : la structure employeuse du participant, pour l'émargement et l'attestation ; l'opérateur de compétences ou le financeur, pour les pièces justificatives de la prise en charge ; l'organisme certificateur et les services de l'État, dans le cadre d'un audit ou d'un contrôle ; les prestataires techniques du site et de la messagerie, liés par contrat et agissant sur instruction de TALENTIA.</p>
+<p>Le service par lequel transitent les formulaires du site : {{ a_completer(config.service_formulaire, "service des formulaires") }}. Le fournisseur de la messagerie dans laquelle les messages arrivent : {{ a_completer(config.fournisseur_messagerie, "fournisseur de la boîte contact@talentia-formation.com") }}.</p>
+<p>Le site étant hébergé par GitHub, Inc., société établie aux États-Unis, les données techniques de connexion, dont l'adresse IP du visiteur, sont transférées hors de l'Union européenne. Ce transfert repose sur la décision d'adéquation de la Commission européenne du 10 juillet 2023 relative au cadre de protection des données UE-États-Unis, GitHub figurant sur la liste des organisations certifiées à ce titre auprès du département du Commerce des États-Unis. Aucune autre donnée, et en particulier aucune donnée relative à une formation ou à un participant, ne quitte l'Union européenne.</p>
+
+<h2>Durées de conservation</h2>
+<div class="tableau-defile"><table class="tableau-legal">
+  <thead><tr><th scope="col">Données</th><th scope="col">Durée</th></tr></thead>
+  <tbody>
+    <tr><td>Demande restée sans suite</td><td>Trois ans à compter du dernier contact</td></tr>
+    <tr><td>Dossier de formation, convention, émargements, attestations</td><td>Durée de la prestation, puis archivage pendant dix ans au titre des obligations comptables (article L.123-22 du code de commerce)</td></tr>
+    <tr><td>Réponses nominatives aux questionnaires de satisfaction</td><td>Un an au plus, puis conservation sous forme anonymisée pour le calcul des indicateurs</td></tr>
+    <tr><td>Information relative à un besoin d'adaptation</td><td>Supprimée à l'issue de la formation</td></tr>
+    <tr><td>Réclamation et son traitement</td><td>Cinq ans à compter de la réponse apportée</td></tr>
+    <tr><td>Journaux du serveur de l'hébergeur</td><td>Selon la politique de conservation de GitHub</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Droits des personnes</h2>
+<p>Toute personne dispose d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition, ainsi que d'un droit à la portabilité des données qu'elle a fournies. Elle peut retirer à tout moment un consentement donné, sans que ce retrait remette en cause ce qui a été fait avant.</p>
+<p>Ces droits s'exercent auprès de {{ mail(site) }}. TALENTIA répond dans le mois qui suit la demande. Lorsque la demande porte sur une pièce que TALENTIA doit conserver au titre d'une obligation légale, l'effacement ne peut être accordé avant l'échéance de cette obligation, et la réponse en indique le motif et la durée.</p>
+<p>Toute personne peut introduire une réclamation auprès de la Commission nationale de l'informatique et des libertés, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur <a href="https://www.cnil.fr">www.cnil.fr</a>.</p>
+
+<h2>Cookies</h2>
+<p>Le site ne dépose aucun cookie.</p>
+<p>Il n'utilise ni outil de mesure d'audience, ni lecteur vidéo intégré, ni bouton de réseau social, et les polices de caractères sont servies depuis le site lui-même et non depuis un serveur tiers. Aucun consentement n'a donc à être recueilli, et le site ne présente pas de bandeau.</p>
+
+<h2>Sécurité</h2>
+<p>L'accès aux données est limité aux personnes qui en ont besoin pour la mission qui leur est confiée. Les échanges avec le site sont chiffrés. Les documents de formation contenant des données nominatives sont conservés sur des supports protégés par mot de passe et sauvegardés.</p>
+{% endblock %}

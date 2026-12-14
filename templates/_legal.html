@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre_page }} · TALENTIA{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ titre_page }}</span></nav>
+    <h1>{{ titre_page }}</h1>
+    {% block intro %}{% endblock %}
+  </div>
+</div>
+{% block avant %}{% endblock %}
+<div class="conteneur">
+  <article class="texte-article texte-legal">
+    {% block texte %}{% endblock %}
+    <p class="maj">Dernière mise à jour : {{ maj_legal | mois }}.</p>
+  </article>
+</div>
+{% endblock %}

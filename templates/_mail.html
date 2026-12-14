@@ -1,0 +1,2 @@
+{% macro mail(site) %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endmacro %}
+{% macro a_completer(valeur, texte) %}{% if valeur %}{{ valeur }}{% else %}<span class="a-completer">[À compléter : {{ texte }}]</span>{% endif %}{% endmacro %}

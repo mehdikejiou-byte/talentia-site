@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}Demande envoyée · TALENTIA{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css"><meta name="robots" content="noindex">{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <h1>Merci, votre demande a bien été envoyée</h1>
+    <p class="intro">Nous revenons vers vous rapidement pour un premier échange sur votre besoin.</p>
+    <p style="margin-top:28px"><a class="btn btn-plein" href="{{ lien('/catalogue/') }}">Retour au catalogue</a></p>
+  </div>
+</div>
+{% endblock %}
