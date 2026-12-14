@@ -3,6 +3,7 @@
 @font-face{font-family:"Lexend";font-weight:500 600;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend Chiffres";font-weight:500;font-display:swap;src:url(../fonts/lexend-chiffres-500.woff2) format("woff2")}
 
 :root{
   --vert:#215E2D; --vert-fonce:#17441F; --vert-pale:#E7EFE8; --vert-voile:#F3F6F2;
