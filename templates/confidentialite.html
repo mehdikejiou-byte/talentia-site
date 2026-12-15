@@ -1,15 +1,35 @@
 {% extends "_legal.html" %}
-{% from "_mail.html" import mail, a_completer %}
+{% from "_mail.html" import mail %}
 {% set titre_page = "Politique de confidentialité" %}
+{% block intro %}<p class="intro">Dernière mise à jour : 15 décembre 2026.</p>{% endblock %}
 {% block texte %}
-<h2>Responsable du traitement</h2>
-<p>TALENTIA, {{ site.adresse }}. Toute question ou demande relative aux données personnelles s'adresse à {{ mail(site) }}</p>
+<h2>Identité et coordonnées</h2>
+<p>TALENTIA, société par actions simplifiée, {{ site.adresse }}, est responsable des traitements décrits dans la présente politique.</p>
+<p>Toute question ou demande relative aux données personnelles s'adresse à {{ mail(site) }}</p>
+
+<h2>Ce que couvre cette politique</h2>
+<p>Elle s'applique aux données collectées par le site de TALENTIA et à celles traitées à l'occasion de ses actions de formation.</p>
+<p>Les formations de TALENTIA s'adressent aux établissements, services, associations et collectivités, et non aux particuliers. Les personnes dont les données sont traitées sont donc, pour l'essentiel, des professionnels agissant dans le cadre de leurs fonctions.</p>
+
+<h2>Responsable de traitement ou sous-traitant, selon les cas</h2>
+<p>La qualité dans laquelle TALENTIA traite des données dépend de leur origine, et cette distinction détermine à qui une personne doit adresser une demande portant sur les siennes.</p>
+<p>Lorsqu'une structure cliente transmet à TALENTIA la liste des professionnels qu'elle inscrit à une formation, elle agit comme responsable du traitement et TALENTIA comme sous-traitant au sens de l'article 28 du règlement général sur la protection des données. TALENTIA traite alors ces données pour le compte de la structure, selon ses instructions, et ne les réutilise pour aucune autre finalité, notamment pas pour sa prospection. Il appartient à la structure d'informer ses professionnels que des données les concernant sont transmises à TALENTIA et traitées par elle.</p>
+<p>Lorsque TALENTIA traite des données pour satisfaire à ses propres obligations, elle agit comme responsable du traitement. C'est le cas des feuilles d'émargement, des attestations de fin de formation, des évaluations et des questionnaires de satisfaction qu'elle doit établir et conserver au titre du référentiel national qualité et de ses obligations comptables, comme des demandes reçues par le site et de sa relation commerciale.</p>
 
 <h2>Données collectées</h2>
-<p>Par les formulaires du site : nom, prénom, fonction, structure, adresse électronique, numéro de téléphone et contenu du message.</p>
+<p>Par le formulaire de contact : nom, prénom, fonction, structure, adresse électronique, numéro de téléphone et contenu du message.</p>
 <p>Dans le cadre d'une formation : identité et fonction des participants, signatures d'émargement, résultats de l'évaluation des acquis, réponses aux questionnaires de satisfaction à chaud et à froid.</p>
 <p>Lorsqu'un besoin d'adaptation lié à une situation de handicap est communiqué : la seule information nécessaire à l'organisation de cette adaptation. TALENTIA ne demande aucun justificatif médical, ne consigne aucun diagnostic et supprime cette information à l'issue de la formation.</p>
 <p>Lors de la navigation sur le site : les seules données techniques nécessaires à son affichage et à sa sécurité, dont l'adresse IP, enregistrées dans les journaux du serveur de l'hébergeur. Le site ne mesure pas son audience.</p>
+
+<h2>Origine des données</h2>
+<p>Les données des participants ne sont pas toujours recueillies auprès d'eux. Elles proviennent le plus souvent de leur employeur, qui les inscrit à une formation et transmet à TALENTIA leur identité et leur fonction. Les catégories de données concernées sont celles énumérées ci-dessus.</p>
+<p>Aucune donnée n'est achetée, ni collectée auprès d'annuaires ou de sources accessibles au public.</p>
+
+<h2>Caractère obligatoire ou facultatif des informations demandées</h2>
+<p>Les informations demandées par le formulaire de contact sont nécessaires pour répondre à la demande. Sans elles, TALENTIA n'est pas en mesure d'y donner suite.</p>
+<p>Les informations nécessaires à l'émargement et à l'attestation de fin de formation sont obligatoires : elles conditionnent la preuve de la réalisation de l'action et, le cas échéant, sa prise en charge par un financeur. Leur absence empêche la participation à la formation.</p>
+<p>La réponse aux questionnaires de satisfaction et la communication d'un besoin d'adaptation sont facultatives. Un refus n'a aucune conséquence sur la participation à la formation ; s'agissant de l'adaptation, il prive seulement TALENTIA de la possibilité de l'organiser.</p>
 
 <h2>Finalités et bases légales</h2>
 <div class="tableau-defile"><table class="tableau-legal">
@@ -19,39 +39,58 @@
     <tr><td>Organiser et réaliser la formation</td><td>Exécution du contrat conclu avec la structure</td></tr>
     <tr><td>Émarger, attester, justifier la réalisation de l'action</td><td>Obligation légale</td></tr>
     <tr><td>Évaluer les acquis et recueillir la satisfaction</td><td>Obligation légale au titre du référentiel national qualité</td></tr>
-    <tr><td>Adapter la formation à une situation de handicap</td><td>Consentement de la personne concernée</td></tr>
-    <tr><td>Informer des nouvelles formations les structures déjà en relation</td><td>Intérêt légitime, avec un désabonnement dans chaque envoi</td></tr>
-    <tr><td>Afficher le site et en assurer la sécurité</td><td>Intérêt légitime</td></tr>
+    <tr><td>Adapter la formation à une situation de handicap</td><td>Consentement explicite de la personne concernée, ces informations pouvant révéler son état de santé (article 9 du règlement général sur la protection des données)</td></tr>
+    <tr><td>Informer des nouvelles formations les structures déjà en relation</td><td>Intérêt légitime de TALENTIA à faire connaître son offre à ses clients, avec un désabonnement dans chaque envoi</td></tr>
+    <tr><td>Afficher le site et en assurer la sécurité</td><td>Intérêt légitime de TALENTIA à assurer le fonctionnement et la sécurité de son site</td></tr>
   </tbody>
 </table></div>
 
 <h2>Destinataires</h2>
-<p>Les données ne sont ni vendues, ni louées, ni cédées. Elles sont accessibles à TALENTIA et à l'intervenant chargé de la formation. Sont également destinataires, pour ce qui les concerne : la structure employeuse du participant, pour l'émargement et l'attestation ; l'opérateur de compétences ou le financeur, pour les pièces justificatives de la prise en charge ; l'organisme certificateur et les services de l'État, dans le cadre d'un audit ou d'un contrôle ; les prestataires techniques du site et de la messagerie, liés par contrat et agissant sur instruction de TALENTIA.</p>
-<p>Le service par lequel transitent les formulaires du site : {{ a_completer(config.service_formulaire, "service des formulaires") }}. Le fournisseur de la messagerie dans laquelle les messages arrivent : {{ a_completer(config.fournisseur_messagerie, "fournisseur de la boîte contact@talentia-formation.com") }}.</p>
-<p>Le site étant hébergé par GitHub, Inc., société établie aux États-Unis, les données techniques de connexion, dont l'adresse IP du visiteur, sont transférées hors de l'Union européenne. Ce transfert repose sur la décision d'adéquation de la Commission européenne du 10 juillet 2023 relative au cadre de protection des données UE-États-Unis, GitHub figurant sur la liste des organisations certifiées à ce titre auprès du département du Commerce des États-Unis. Aucune autre donnée, et en particulier aucune donnée relative à une formation ou à un participant, ne quitte l'Union européenne.</p>
+<p>Les données ne sont ni vendues, ni louées, ni cédées. Elles sont accessibles à TALENTIA et à l'intervenant chargé de la formation.</p>
+<p>Sont également destinataires, pour ce qui les concerne : la structure employeuse du participant, pour l'émargement et l'attestation ; l'opérateur de compétences ou le financeur, pour les pièces justificatives de la prise en charge ; l'organisme certificateur et les services de l'État, dans le cadre d'un audit ou d'un contrôle ; les prestataires techniques du site et de la messagerie, liés par contrat et agissant sur instruction de TALENTIA.</p>
+<p>Ces prestataires techniques sont GitHub, Inc., qui héberge le site, Formspark, société établie en Belgique, par laquelle transite le formulaire de contact, et Microsoft Ireland Operations Limited, établie à Dublin, qui héberge la messagerie dans laquelle les messages arrivent.</p>
+
+<h2>Transferts hors de l'Union européenne</h2>
+<p>Le site étant hébergé par GitHub, Inc., société établie aux États-Unis, les données techniques de connexion, dont l'adresse IP du visiteur, sont transférées hors de l'Union européenne. Ce transfert repose sur la décision d'adéquation de la Commission européenne du 10 juillet 2023 relative au cadre de protection des données UE-États-Unis, GitHub figurant sur la liste des organisations certifiées à ce titre auprès du département du Commerce des États-Unis.</p>
+<p>Les messages adressés par le formulaire de contact sont acheminés par Formspark, qui les conserve sur des serveurs situés en Irlande, puis arrivent dans une messagerie Microsoft 365. Microsoft s'est engagé, au titre de la frontière européenne des données achevée le 26 février 2025, à stocker et traiter au sein de l'Union européenne et de l'Association européenne de libre-échange les données de ses services professionnels, dont Microsoft 365, sous réserve de cas de transfert limités. Ces transferts résiduels sont couverts par la certification de Microsoft au titre du même cadre de protection des données UE-États-Unis.</p>
+<p>En dehors des journaux de connexion de l'hébergeur et de ces cas limités, aucune donnée relative à une formation ou à un participant n'est transférée hors de l'Union européenne.</p>
 
 <h2>Durées de conservation</h2>
 <div class="tableau-defile"><table class="tableau-legal">
   <thead><tr><th scope="col">Données</th><th scope="col">Durée</th></tr></thead>
   <tbody>
-    <tr><td>Demande restée sans suite</td><td>Trois ans à compter du dernier contact</td></tr>
+    <tr><td>Demande restée sans suite, message reçu par le formulaire</td><td>Trois ans à compter du dernier contact</td></tr>
     <tr><td>Dossier de formation, convention, émargements, attestations</td><td>Durée de la prestation, puis archivage pendant dix ans au titre des obligations comptables (article L.123-22 du code de commerce)</td></tr>
     <tr><td>Réponses nominatives aux questionnaires de satisfaction</td><td>Un an au plus, puis conservation sous forme anonymisée pour le calcul des indicateurs</td></tr>
     <tr><td>Information relative à un besoin d'adaptation</td><td>Supprimée à l'issue de la formation</td></tr>
     <tr><td>Réclamation et son traitement</td><td>Cinq ans à compter de la réponse apportée</td></tr>
-    <tr><td>Journaux du serveur de l'hébergeur</td><td>Selon la politique de conservation de GitHub</td></tr>
+    <tr><td>Journaux de connexion du serveur de l'hébergeur</td><td>Selon la politique de conservation de GitHub</td></tr>
   </tbody>
 </table></div>
+<p>Au terme de ces durées, les données sont supprimées ou anonymisées. Lorsqu'une pièce doit être conservée au titre d'une obligation légale ou d'un contrôle à venir, elle est archivée séparément, avec un accès restreint, et n'est plus utilisée pour aucune autre finalité.</p>
 
 <h2>Droits des personnes</h2>
-<p>Toute personne dispose d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition, ainsi que d'un droit à la portabilité des données qu'elle a fournies. Elle peut retirer à tout moment un consentement donné, sans que ce retrait remette en cause ce qui a été fait avant.</p>
-<p>Ces droits s'exercent auprès de {{ mail(site) }}. TALENTIA répond dans le mois qui suit la demande. Lorsque la demande porte sur une pièce que TALENTIA doit conserver au titre d'une obligation légale, l'effacement ne peut être accordé avant l'échéance de cette obligation, et la réponse en indique le motif et la durée.</p>
+<p>Toute personne dispose d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition, ainsi que d'un droit à la portabilité des données qu'elle a fournies. Elle peut également définir des directives relatives au sort de ses données après son décès.</p>
+<p>Lorsqu'un traitement repose sur le consentement, celui-ci peut être retiré à tout moment, sans que ce retrait remette en cause ce qui a été fait avant.</p>
+<p>Ces droits s'exercent auprès de {{ mail(site) }}. TALENTIA répond dans le mois qui suit la demande. Une pièce d'identité peut être demandée en cas de doute sérieux sur l'identité du demandeur, et elle est détruite une fois la vérification faite.</p>
+<p>Lorsque la demande porte sur une pièce que TALENTIA doit conserver au titre d'une obligation légale, l'effacement ne peut être accordé avant l'échéance de cette obligation, et la réponse en indique le motif et la durée.</p>
+<p>Lorsque TALENTIA agit comme sous-traitant d'une structure cliente, la demande est transmise à cette structure, qui est alors responsable du traitement et seule en mesure d'y répondre. La personne en est informée.</p>
 <p>Toute personne peut introduire une réclamation auprès de la Commission nationale de l'informatique et des libertés, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur <a href="https://www.cnil.fr">www.cnil.fr</a>.</p>
 
+<h2>Absence de décision automatisée</h2>
+<p>Aucun des traitements décrits dans la présente politique ne comporte de prise de décision automatisée ni de profilage. Les évaluations des acquis, les attestations et les décisions d'admission en formation sont établies par des personnes.</p>
+
 <h2>Cookies</h2>
-<p>Le site ne dépose aucun cookie.</p>
-<p>Il n'utilise ni outil de mesure d'audience, ni lecteur vidéo intégré, ni bouton de réseau social, et les polices de caractères sont servies depuis le site lui-même et non depuis un serveur tiers. Aucun consentement n'a donc à être recueilli, et le site ne présente pas de bandeau.</p>
+<p>Le site ne dépose aucun cookie. Il n'utilise ni outil de mesure d'audience, ni lecteur vidéo intégré, ni bouton de réseau social, et les polices de caractères sont servies depuis le site lui-même et non depuis un serveur tiers. Aucun consentement n'a donc à être recueilli, et le site ne présente pas de bandeau.</p>
+<p>Si un outil venait à être ajouté, un bandeau permettant de refuser aussi simplement que d'accepter serait mis en place, et la présente rubrique réécrite.</p>
 
 <h2>Sécurité</h2>
 <p>L'accès aux données est limité aux personnes qui en ont besoin pour la mission qui leur est confiée. Les échanges avec le site sont chiffrés. Les documents de formation contenant des données nominatives sont conservés sur des supports protégés par mot de passe et sauvegardés.</p>
+<p>En cas de violation de données susceptible d'engendrer un risque pour les droits et libertés des personnes, TALENTIA la notifie à la CNIL dans les soixante-douze heures et, lorsque le risque est élevé, en informe les personnes concernées ainsi que la structure cliente.</p>
+
+<h2>Délégué à la protection des données</h2>
+<p>TALENTIA n'est pas tenue d'en désigner un et n'en a pas désigné. Les demandes relatives aux données personnelles sont traitées par la direction, à {{ mail(site) }}</p>
+
+<h2>Modification de la présente politique</h2>
+<p>Cette politique peut être modifiée, notamment pour tenir compte d'une évolution du site, d'un changement de prestataire technique ou du cadre juridique applicable. La date de dernière mise à jour figure en tête du document, et la version en ligne est la seule en vigueur.</p>
 {% endblock %}
