@@ -275,3 +275,5 @@ body.sans-defilement{overflow:hidden}
 .tableau-legal th{font-weight:600;color:var(--vert);background:var(--vert-voile)}
 .encart-signal{padding:16px 20px;border-radius:14px;background:var(--vert-voile);border-left:4px solid var(--vert)}
 .texte-legal h2+p{margin-top:0}
+.envoi-erreur{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:12px;background:#FBE9E7;color:#8A1C0F;font-size:15px}
+.note-public{margin:12px 0 0;font-size:16px;color:var(--gris);max-width:760px}

@@ -1,4 +1,5 @@
 {% extends "_legal.html" %}
+{% import "_formulaire.html" as formulaire with context %}
 {% from "_mail.html" import mail %}
 {% set titre_page = "Réclamations" %}
 {% block intro %}<p class="intro">Toute personne concernée par une formation de TALENTIA peut déposer une réclamation : le participant, le responsable de formation ou la direction du client, le financeur, et tout partenaire associé à l'action.</p>{% endblock %}
@@ -11,17 +12,7 @@
       <p>Les champs marqués d'un astérisque sont obligatoires.</p>
       <p>Pour signaler des violences, du harcèlement ou une discrimination, une <a href="{{ lien('/prevention-violences/') }}">voie distincte</a> existe.</p>
     </div>
-    {% if config.web3forms_cle %}<form class="formulaire" name="reclamation" method="POST" action="https://api.web3forms.com/submit">
-      <input type="hidden" name="access_key" value="{{ config.web3forms_cle }}">
-      <input type="hidden" name="subject" value="Réclamation (site TALENTIA)">
-      <input type="hidden" name="from_name" value="Site TALENTIA">
-      {% if config.url_site %}<input type="hidden" name="redirect" value="{{ config.url_site.rstrip('/') }}/merci/">{% endif %}
-      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-    {% else %}<form class="formulaire" name="reclamation" method="POST" action="{{ lien('/merci/') }}" data-netlify="true" netlify-honeypot="site-web">
-      <input type="hidden" name="form-name" value="reclamation">
-      <input type="hidden" name="subject" value="Réclamation (site TALENTIA)">
-    {% endif %}
-      <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    {{ formulaire.debut('reclamation', 'Réclamation (site TALENTIA)', '', '') }}
       <div class="champ">
         <label for="r-formation">Intitulé de la formation <span aria-hidden="true">*</span></label>
         <input id="r-formation" name="formation" type="text" required list="r-liste" autocomplete="off">

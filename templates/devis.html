@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_formulaire.html" as formulaire with context %}
 {% block titre %}Demander un devis · TALENTIA{% endblock %}
 {% block description %}Demandez un devis pour une formation TALENTIA en intra dans votre établissement social ou médico-social.{% endblock %}
 {% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
@@ -8,6 +9,7 @@
     <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Demander un devis</span></nav>
     <h1>Demander un devis</h1>
     <p class="intro">Indiquez la formation qui vous intéresse et quelques informations sur votre équipe. Nous revenons vers vous pour un échange sur votre besoin, puis vous adressons un devis.</p>
+    <p class="note-public">Nos formations s'adressent aux établissements, services, associations et collectivités, et non aux particuliers.</p>
   </div>
 </div>
 
@@ -18,17 +20,7 @@
       <p>Les champs marqués d'un astérisque sont obligatoires.</p>
       <p>Votre besoin ne correspond à aucune formation du catalogue ? <a href="{{ lien('/sur-mesure/') }}">Demandez une formation sur mesure</a>.</p>
     </div>
-    {% if config.web3forms_cle %}<form class="formulaire" name="devis" method="POST" action="https://api.web3forms.com/submit" id="form-devis">
-      <input type="hidden" name="access_key" value="{{ config.web3forms_cle }}">
-      <input type="hidden" name="subject" value="Demande de devis (site TALENTIA)" id="f-sujet">
-      <input type="hidden" name="from_name" value="Site TALENTIA">
-      {% if config.url_site %}<input type="hidden" name="redirect" value="{{ config.url_site.rstrip('/') }}/merci/">{% endif %}
-      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-    {% else %}<form class="formulaire" name="devis" method="POST" action="{{ lien('/merci/') }}" data-netlify="true" netlify-honeypot="site-web" id="form-devis">
-      <input type="hidden" name="form-name" value="devis">
-      <input type="hidden" name="subject" value="Demande de devis (site TALENTIA)" id="f-sujet">
-    {% endif %}
-      <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    {{ formulaire.debut('devis', 'Demande de devis (site TALENTIA)', 'form-devis', 'f-sujet') }}
 
       <div class="champ champ-large">
         <label for="f-formation">Formation concernée <span aria-hidden="true">*</span></label>

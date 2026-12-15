@@ -70,3 +70,25 @@
     g.addEventListener("focusout", function (e) { if (!g.contains(e.relatedTarget)) g.classList.remove("referme"); });
   });
 })();
+
+/* Formulaires : envoi à Formspark en JSON, puis page de remerciement.
+   200 = reçu ; 403 = refusé comme spam ; 402 = quota épuisé. */
+(function () {
+  document.querySelectorAll("form[data-envoi='formspark']").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bouton = form.querySelector("[type=submit]"), erreur = form.querySelector(".envoi-erreur");
+      var texte = bouton.textContent;
+      bouton.disabled = true; bouton.textContent = "Envoi en cours…";
+      if (erreur) erreur.hidden = true;
+      var donnees = {};
+      new FormData(form).forEach(function (v, k) { donnees[k] = v; });
+      fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(donnees) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = form.dataset.merci; })
+        .catch(function () {
+          bouton.disabled = false; bouton.textContent = texte;
+          if (erreur) { erreur.hidden = false; erreur.focus(); }
+        });
+    });
+  });
+})();

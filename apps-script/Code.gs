@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * TALENTIA : menu du Google Sheet qui vérifie le tableau et met le site à jour.
  *
@@ -181,3 +182,4 @@ function resume(erreurs) {
   if (erreurs.length > 12) texte += '\n… et ' + (erreurs.length - 12) + ' autres.';
   return texte;
 }
+
