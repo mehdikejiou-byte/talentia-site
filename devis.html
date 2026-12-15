@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_formulaire.html" as formulaire with context %}
+{% block titre %}Demander un devis · TALENTIA{% endblock %}
+{% block description %}Demandez un devis pour une formation TALENTIA en intra dans votre établissement social ou médico-social.{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Demander un devis</span></nav>
+    <h1>Demander un devis</h1>
+    <p class="intro">Indiquez la formation qui vous intéresse et quelques informations sur votre équipe. Nous revenons vers vous pour un échange sur votre besoin, puis vous adressons un devis.</p>
+    <p class="note-public">Nos formations s'adressent aux établissements, services, associations et collectivités, et non aux particuliers.</p>
+  </div>
+</div>
+
+<div class="conteneur">
+  <section class="bloc formulaire-bloc" aria-labelledby="t-devis">
+    <div class="formulaire-intro">
+      <h2 id="t-devis">Votre demande</h2>
+      <p>Les champs marqués d'un astérisque sont obligatoires.</p>
+      <p>Votre besoin ne correspond à aucune formation du catalogue ? <a href="{{ lien('/sur-mesure/') }}">Demandez une formation sur mesure</a>.</p>
+    </div>
+    {{ formulaire.debut('devis', 'Demande de devis (site TALENTIA)', 'form-devis', 'f-sujet') }}
+
+      <div class="champ champ-large">
+        <label for="f-formation">Formation concernée <span aria-hidden="true">*</span></label>
+        <input id="f-formation" name="formation" type="text" required list="liste-formations" placeholder="Code ou intitulé, ex. HE-09 Surveillant de nuit" autocomplete="off">
+        <datalist id="liste-formations">{% for f in formations %}<option value="{{ f.code }} · {{ f.intitule }}"></option>{% endfor %}</datalist>
+      </div>
+      <div class="champ">
+        <label for="f-etab">Établissement <span aria-hidden="true">*</span></label>
+        <input id="f-etab" name="etablissement" type="text" required autocomplete="organization" placeholder="Nom et type de structure">
+      </div>
+      <div class="champ">
+        <label for="f-fonction">Votre fonction <span aria-hidden="true">*</span></label>
+        <input id="f-fonction" name="fonction" type="text" required autocomplete="organization-title">
+      </div>
+      <div class="champ">
+        <label for="f-nb">Nombre approximatif de participants</label>
+        <input id="f-nb" name="participants" type="number" min="1" max="200" inputmode="numeric">
+      </div>
+      <div class="champ">
+        <label for="f-periode">Période souhaitée</label>
+        <input id="f-periode" name="periode" type="text" placeholder="Ex. mars 2027, avant l'été">
+      </div>
+      <div class="champ champ-large">
+        <label for="f-message">Précisions</label>
+        <textarea id="f-message" name="message" rows="4" placeholder="Public, contraintes d'organisation, attentes particulières"></textarea>
+        <p class="aide-champ">Ne mentionnez aucune information permettant d'identifier une personne accompagnée.</p>
+      </div>
+      <fieldset class="champ champ-large coordonnees">
+        <legend>Vos coordonnées <span aria-hidden="true">*</span></legend>
+        <div class="trois">
+          <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" required autocomplete="name"></div>
+          <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+      <p class="rgpd champ-large">Vos données servent uniquement à répondre à votre demande et à établir un devis. <a href="{{ lien('/confidentialite/') }}">Politique de confidentialité</a></p>
+      <button class="btn btn-plein champ-large" type="submit">Envoyer ma demande de devis</button>
+    </form>
+  </section>
+</div>
+<script type="application/json" id="codes-formations">{{ codes_formations | tojson }}</script>
+<script>
+(function () {
+  // Formation transmise depuis la fiche (?formation=HE-09) : préremplie, et reprise dans l'objet du message
+  var codes = JSON.parse(document.getElementById("codes-formations").textContent);
+  var champ = document.getElementById("f-formation"), sujet = document.getElementById("f-sujet");
+  var code = new URLSearchParams(location.search).get("formation");
+  if (code && codes[code]) champ.value = code + " · " + codes[code];
+  function majSujet() { sujet.value = "Demande de devis" + (champ.value ? " · " + champ.value : "") + " (site TALENTIA)"; }
+  champ.addEventListener("input", majSujet); majSujet();
+})();
+</script>
+{% endblock %}

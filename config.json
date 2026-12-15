@@ -1,8 +1,7 @@
 {
-  "_aide": "Réglages du site : domaine (ex. talentia-formation.com), url_site (ex. https://talentia-formation.com), web3forms_cle (clé du formulaire).",
+  "_aide": "Réglages du site : domaine (ex. talentia-formation.com), url_site (adresse complète du site), formspark_id (identifiant du formulaire Formspark ; vide = Netlify Forms, pour la démo).",
   "domaine": "",
-  "url_site": "",
-  "web3forms_cle": "",
+  "url_site": "https://mehdikejiou-byte.github.io/talentia-site",
   "certificat_pdf": "docs/certificat-qualiopi-talentia-2026-2029.pdf",
   "dates_pages": {
     "engagements": "2026-12",
@@ -36,6 +35,7 @@
   },
   "date_controle_accessibilite": "11 décembre 2026",
   "organisme_certificateur": "AFNOR Certification",
-  "service_formulaire": "",
-  "fournisseur_messagerie": ""
+  "service_formulaire": "Formspark (Trampoline Software SRL, Mazy, Belgique), données hébergées en Irlande",
+  "fournisseur_messagerie": "Microsoft 365 (Microsoft Ireland Operations Limited, Dublin, Irlande)",
+  "formspark_id": "2sALulBKD"
 }

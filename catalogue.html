@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_cartes.html" import sur_mesure %}
+{% block titre %}Catalogue des formations · TALENTIA{% endblock %}
+{% block description %}Les {{ nb_formations }} formations TALENTIA pour les établissements sociaux et médico-sociaux, à filtrer par champ, établissement, métier, thématique, public et durée.{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
+{% block contenu %}
+<div class="tete-page tete-catalogue">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Catalogue</span></nav>
+    <h1>Catalogue des formations</h1>
+    <form class="recherche-catalogue" role="search" id="form-recherche">
+      <label class="sr" for="q">Rechercher une formation</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="Mot-clé, sigle (MECS, IME, ESAT…)" autocomplete="off">
+      <button class="btn btn-plein" type="submit">Rechercher</button>
+    </form>
+  </div>
+</div>
+
+<div class="conteneur catalogue">
+  <button type="button" class="btn btn-contour bouton-filtres" id="ouvrir-filtres" aria-controls="filtres" aria-expanded="false">Filtres <span id="nb-filtres-actifs"></span></button>
+
+  <aside class="filtres" id="filtres" aria-label="Filtres">
+    <div class="filtres-tete">
+      <h2>Filtres</h2>
+      <button type="button" class="bouton-icone" id="fermer-filtres" aria-label="Fermer les filtres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="filtres-contenu"><p class="vide">Chargement des filtres…</p></div>
+    <button type="button" class="btn btn-plein voir-resultats" id="voir-resultats">Voir les formations</button>
+  </aside>
+
+  <div class="resultats">
+    <div class="resultats-tete">
+      <p class="compte" id="compte" aria-live="polite"><strong>{{ nb_formations }}</strong> formations</p>
+      <div class="actifs" id="actifs"></div>
+    </div>
+    <p class="vide" id="aucun" hidden>Aucune formation ne correspond exactement à votre recherche. Voici les plus proches :</p>
+    <div class="cartes" id="cartes">
+      {% for f in formations %}
+      <a class="carte-f" href="{{ lien(f.url) }}" data-i="{{ loop.index0 }}">
+        <span class="meta"><span class="code">{{ f.code }}</span><span>{{ f.duree_filtre | join(" ou ") }}</span><span>{{ f.niveau }}</span></span>
+        <span class="titre">{{ f.intitule }}</span>
+        <span class="accroche">{{ f.accroche }}</span>
+        <span class="champs-f">{{ f.champs_noms | join(" · ") if f.type != "Socle commun" else "Tous les champs (socle commun)" }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="btn btn-contour plus" id="plus" hidden>Afficher plus de formations</button>
+    {{ sur_mesure(lien) }}
+  </div>
+</div>
+<script type="application/json" id="donnees-catalogue">{{ index_recherche | tojson }}</script>
+<script src="{{ racine }}js/catalogue.js" defer></script>
+{% endblock %}

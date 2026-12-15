@@ -1,0 +1,18 @@
+{# Ouverture commune des formulaires.
+   Avec config.formspark_id : envoi à Formspark (Belgique, données en Irlande), qui transmet le message par e-mail à TALENTIA.
+   Pas de captcha (reCAPTCHA, hCaptcha, Turnstile) : uniquement le champ piège _honeypot.
+   Sans : Netlify Forms (uniquement pour la démo hébergée sur Netlify). #}
+{% macro debut(nom, sujet, id_form="", id_sujet="") %}
+{% if config.formspark_id %}<form class="formulaire" name="{{ nom }}" method="POST" action="https://submit-form.com/{{ config.formspark_id }}" data-envoi="formspark" data-merci="{{ lien('/merci/') }}"{% if id_form %} id="{{ id_form }}"{% endif %}>
+      <input type="hidden" name="_email.subject" value="{{ sujet }}"{% if id_sujet %} id="{{ id_sujet }}"{% endif %}>
+      <input type="hidden" name="_email.from" value="Site TALENTIA">
+      <input type="hidden" name="formulaire" value="{{ nom }}">
+      {% if config.url_site %}<input type="hidden" name="_redirect" value="{{ config.url_site.rstrip('/') }}/merci/">{% endif %}
+      <input type="checkbox" name="_honeypot" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+{% else %}<form class="formulaire" name="{{ nom }}" method="POST" action="{{ lien('/merci/') }}" data-netlify="true" netlify-honeypot="site-web"{% if id_form %} id="{{ id_form }}"{% endif %}>
+      <input type="hidden" name="form-name" value="{{ nom }}">
+      <input type="hidden" name="subject" value="{{ sujet }}"{% if id_sujet %} id="{{ id_sujet }}"{% endif %}>
+      <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+{% endif %}
+      <p class="envoi-erreur" role="alert" tabindex="-1" hidden>L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement à <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+{% endmacro %}

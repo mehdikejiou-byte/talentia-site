@@ -1,0 +1,22 @@
+{% extends "_legal.html" %}
+{% from "_mail.html" import mail %}
+{% set titre_page = "Accessibilité et handicap" %}
+{% block intro %}<p class="intro">Les formations de TALENTIA sont accessibles aux personnes en situation de handicap.</p>{% endblock %}
+{% block texte %}
+<p class="encart-signal"><strong>Un besoin d'adaptation ?</strong> Écrivez au référent handicap : {{ mail(site) }}</p>
+
+<h2>Le référent handicap</h2>
+<p>La fonction de référent handicap est assurée au sein de TALENTIA : elle étudie avec le bénéficiaire et son employeur les adaptations nécessaires, matérielles comme pédagogiques, et oriente vers les ressources spécialisées lorsque l'adaptation dépasse ses moyens. Toute demande s'adresse à {{ mail(site) }}</p>
+
+<h2>Signaler un besoin d'adaptation</h2>
+<p>Le client informe TALENTIA, dès la demande et au plus tard quinze jours avant le premier jour de formation, de tout besoin d'adaptation lié à la situation de handicap d'un participant.</p>
+<p>TALENTIA étudie les adaptations possibles, matérielles comme pédagogiques, et informe le client de leur faisabilité. Lorsque l'adaptation dépasse ses moyens, elle oriente vers les ressources spécialisées.</p>
+
+<h2>Délais</h2>
+<p>Le délai entre la signature de la convention et le premier jour de formation est de quatre à six semaines. Un délai plus long peut être nécessaire lorsque l'action requiert une adaptation particulière, notamment pour un participant en situation de handicap.</p>
+
+<h2>Les informations communiquées</h2>
+<p>Lorsqu'un besoin d'adaptation lié à une situation de handicap est communiqué, TALENTIA ne recueille que la seule information nécessaire à l'organisation de cette adaptation. TALENTIA ne demande aucun justificatif médical, ne consigne aucun diagnostic et supprime cette information à l'issue de la formation.</p>
+<p>Chaque fiche de formation précise par ailleurs ses conditions d'accessibilité. Voir aussi les <a href="{{ lien('/conditions-generales/') }}">conditions générales de vente</a> (article 10) et la <a href="{{ lien('/confidentialite/') }}">politique de confidentialité</a>.</p>
+<p>L'accessibilité du site internet lui-même fait l'objet d'une <a href="{{ lien('/declaration-accessibilite/') }}">déclaration d'accessibilité</a> distincte.</p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titre %}Champs d'intervention · TALENTIA{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Champs d'intervention</span></nav>
+    <h1>Champs d'intervention</h1>
+    <p class="intro">Choisissez votre secteur, puis votre type d'établissement ou de service, pour voir les formations qui le concernent.</p>
+  </div>
+</div>
+<div class="conteneur">
+  {% for c in champs %}
+  <section class="champ-bloc" aria-labelledby="c-{{ c.slug }}">
+    <div class="champ-tete">
+      <h2 id="c-{{ c.slug }}"><a href="{{ lien(c.url) }}">{{ c.nom }}</a></h2>
+      <a class="lien-fleche" href="{{ lien(c.url) }}">{{ c.nb }} formations <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="puces">
+      {% for e in c.etabs %}<a class="puce" href="{{ lien(e.url) }}" title="{{ e.nom }}">{{ e.sigle }}</a>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

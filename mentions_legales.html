@@ -1,0 +1,37 @@
+{% extends "_legal.html" %}
+{% from "_mail.html" import mail, a_completer %}
+{% set titre_page = "Mentions légales" %}
+{% block texte %}
+<h2>Éditeur du site</h2>
+<p>TALENTIA, société par actions simplifiée au capital de 5 000 euros.<br>
+Siège social : {{ site.adresse }}.<br>
+RCS Meaux {{ site.siren }}.<br>
+Numéro de TVA intracommunautaire : FR 83 941 863 169.<br>
+Déclaration d'activité enregistrée sous le numéro {{ site.nda }} auprès du préfet de la région Île-de-France. Cet enregistrement ne vaut pas agrément de l'État.<br>
+Courriel : {{ mail(site) }}</p>
+
+<h2>Directeur de la publication</h2>
+<p>Malik OUHMIMID.</p>
+
+<h2>Hébergeur</h2>
+<p>Le site est hébergé sur GitHub Pages.</p>
+<p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. GitHub n'assure pas d'assistance par téléphone ; ce numéro est celui de son service commercial.</p>
+
+<h2>Certification qualité</h2>
+<p>La certification qualité a été délivrée au titre de la catégorie d'actions suivante : actions de formation.</p>
+<p>Organisme certificateur : {{ a_completer(config.organisme_certificateur, "organisme certificateur, à lire sur le certificat Qualiopi") }}.</p>
+<p>Le certificat est consultable et téléchargeable sur ce site{% if config.certificat_pdf %} : <a href="{{ racine }}{{ config.certificat_pdf }}">télécharger le certificat (PDF)</a>{% endif %}.</p>
+
+<h2>Propriété intellectuelle</h2>
+<p>La structure du site, ses textes, ses visuels et les fiches de formation qui y sont publiées sont la propriété de TALENTIA et sont protégés par le code de la propriété intellectuelle. Leur reproduction, même partielle, sur un autre support ou dans un autre catalogue, est soumise à l'accord écrit préalable de TALENTIA.</p>
+<p>La dénomination TALENTIA et son logo ne peuvent être utilisés sans autorisation.</p>
+
+<h2>Données personnelles</h2>
+<p>Les données transmises par les formulaires du site servent uniquement à répondre aux demandes reçues et à gérer la relation de formation. Les conditions de leur collecte, de leur conservation et de leur suppression, ainsi que les modalités d'exercice des droits d'accès, de rectification, d'effacement, de limitation et d'opposition, sont détaillées dans la <a href="{{ lien('/confidentialite/') }}">politique de confidentialité</a> du site. Toute demande relative à ces droits s'adresse à {{ mail(site) }}</p>
+
+<h2>Accessibilité et situation de handicap</h2>
+<p>Les formations de TALENTIA sont accessibles aux personnes en situation de handicap. La fonction de référent handicap est assurée au sein de TALENTIA : elle étudie avec le bénéficiaire et son employeur les adaptations nécessaires, matérielles comme pédagogiques, et oriente vers les ressources spécialisées lorsque l'adaptation dépasse ses moyens. Toute demande s'adresse à {{ mail(site) }}</p>
+
+<h2>Réclamations</h2>
+<p>Les modalités de dépôt et de traitement d'une réclamation sont décrites sur la <a href="{{ lien('/reclamations/') }}">page dédiée</a> du site.</p>
+{% endblock %}

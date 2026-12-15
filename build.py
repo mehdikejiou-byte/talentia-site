@@ -317,9 +317,7 @@ def charger_articles(par_code, lignes_articles):
     return sorted(articles, key=lambda a: a["date"], reverse=True)
 
 
-PAGES_A_VENIR = {
-    "/accessibilite-handicap/": "Accessibilité et handicap",
-}
+PAGES_A_VENIR = {}
 
 
 # ---------- génération ----------
@@ -421,6 +419,7 @@ def main():
     ecrire(env, "mentions_legales.html", "/mentions-legales/", maj_legal=dates_pages.get("mentions_legales", "2026-12"), **commun)
     ecrire(env, "conditions_generales.html", "/conditions-generales/", maj_legal=dates_pages.get("conditions_generales", "2026-12"), **commun)
     ecrire(env, "reclamations.html", "/reclamations/", formations=formations, maj_legal=dates_pages.get("reclamations", "2026-12"), **commun)
+    ecrire(env, "accessibilite_handicap.html", "/accessibilite-handicap/", maj_legal=dates_pages.get("accessibilite_handicap", "2026-12"), **commun)
     ecrire(env, "prevention_violences.html", "/prevention-violences/", maj_legal=dates_pages.get("prevention_violences", "2026-12"), **commun)
     ecrire(env, "merci.html", "/merci/", **commun)
     articles = charger_articles({f["code"]: f for f in formations}, lignes_articles)

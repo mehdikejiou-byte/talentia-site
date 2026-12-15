@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titre %}Ressources · TALENTIA{% endblock %}
+{% block description %}Articles courts sur les pratiques professionnelles et l'actualité du secteur social et médico-social.{% endblock %}
+{% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
+{% block contenu %}
+<div class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="{{ lien('/') }}">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Ressources</span></nav>
+    <h1>Ressources</h1>
+    <p class="intro">Des articles courts sur les pratiques professionnelles et l'actualité du secteur social et médico-social.</p>
+  </div>
+</div>
+<div class="conteneur">
+  <ul class="articles">
+    {% for a in articles %}
+    <li><a href="{{ lien(a.url) }}" class="carte-article">
+      <span class="article-date">{{ a.date | mois | capitalize }}</span>
+      <h2>{{ a.titre }}</h2>
+      <p>{{ a.resume }}</p>
+      <span class="lien-fleche">Lire l'article <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

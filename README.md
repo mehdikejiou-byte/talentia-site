@@ -42,10 +42,12 @@ Google Sheet ──(menu « Mettre à jour le site »)──> GitHub : data/shee
 6. TALENTIA › Mettre à jour le site : le premier envoi crée `data/sheet/` dans le dépôt.
 7. Partager le tableau avec le client en **éditeur** si tu l'as créé sur ton compte.
 
-### 4. Formulaires (Web3Forms, gratuit jusqu'à 250 envois par mois)
-1. Sur web3forms.com, saisir `contact@talentia-formation.com` : la clé arrive par e-mail.
-2. La coller dans `config.json` › `web3forms_cle`, et renseigner `url_site` (ex. `https://talentia-formation.com`).
-3. Sans clé, le formulaire utilise Netlify Forms (utile uniquement pour la démo sur Netlify).
+### 4. Formulaires (Formspark)
+Les formulaires (devis, sur mesure, réclamation) sont envoyés à Formspark (Trampoline Software SRL, Belgique ; données et envoi des e-mails chez AWS en Irlande), qui transmet chaque message à contact@talentia-formation.com.
+1. Compte Formspark au nom de TALENTIA, un formulaire « Site TALENTIA », notifications vers contact@talentia-formation.com.
+2. Spam protection › Challenge : **None** (pas de reCAPTCHA, hCaptcha ni Turnstile : ce sont des services hors UE). Le champ piège `_honeypot` suffit.
+3. Copier l'identifiant du formulaire (la fin de l'adresse `https://submit-form.com/…`) dans `config.json` › `formspark_id`.
+4. Sans `formspark_id`, les formulaires utilisent Netlify Forms (utile uniquement pour la démo sur Netlify).
 
 ### 5. Nom de domaine
 1. `config.json` › `domaine` : `talentia-formation.com` (le fichier CNAME est créé automatiquement).
